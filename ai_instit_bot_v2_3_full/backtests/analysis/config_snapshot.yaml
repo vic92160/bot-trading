@@ -1,0 +1,107 @@
+exchange: binance
+timeframe: 1h
+since: '2020-01-01T00:00:00Z'
+symbols:
+- BTC/USDT
+- ETH/USDT
+- SOL/USDT
+- BNB/USDT
+- XRP/USDT
+- DOGE/USDT
+- AVAX/USDT
+- LINK/USDT
+- MATIC/USDT
+- TRX/USDT
+- ADA/USDT
+- TON/USDT
+- DOT/USDT
+- LTC/USDT
+- BCH/USDT
+- ATOM/USDT
+- NEAR/USDT
+- ARB/USDT
+- OP/USDT
+- INJ/USDT
+paths:
+  data: data
+  features: features
+  backtests: backtests
+  models: models
+download:
+  limit: 50000
+  delay: 0.2
+  use_cache: true
+  merge_existing: true
+  retry: 3
+  workers: 4
+data:
+  since: '2020-01-01T00:00:00Z'
+  lookback_years_by_tf:
+    1h: 5
+  val_years: 0.5
+  buffer_days: 7
+features:
+  outdir: features
+  # CHANGEMENT RADICAL: Prédire deux cibles: rendement et volatilité (pour le Sharpe prédit)
+  targets: 
+    - ret_12 
+    - vol_12_fwd 
+  target: ret_12 # Target par défaut pour les scripts mono-cible
+  rolling_windows:
+  - 1
+  - 12
+  - 48 
+  - 168
+  normalize: true
+  fill_method: none 
+  include:
+  - ret_1         
+  - ret_12
+  - ret_168       
+  - vol_12        
+  - vol_168       
+  - vol_12_fwd # Nouvelle feature/cible
+  - ma_12
+  - ma_48
+  - ma_168        
+  - rsi_14        
+  - mom_12        
+  - zscore_vol
+  - cross_rank_mom 
+  - volume
+  - timestamp     
+  - open          
+  - close
+  - high
+  - low
+training:
+  device: gpu
+  # Hyperparamètres ajustés pour la stabilité
+  time_decay_halflife_days: 120 
+  num_boost_round: 1500        
+  learning_rate: 0.01          
+  lambda_l1: 0.1
+  lambda_l2: 0.1
+  num_leaves: 63
+  max_depth: 8                 
+  validation_strategy: walk_forward_optimization
+  use_time_decay_weights: true # Optionnel: pour l'HPO
+validation:
+  windows: 64
+  min_bars_per_window: 2000
+  walk_forward_ratio: 0.8
+trading:
+  fee_bps: 3
+  min_signal: 0.06 # Seuil d'hystérésis (n'est plus le seuil de rentabilité)
+  exit_ratio: 0.65
+  cooldown_bars: 3
+  top_k: 6
+  clip_ret: 0.05
+  bars_per_year: 8760
+  max_exposure_per_symbol: 0.15
+  max_gross_exposure: 1.0
+  slippage:
+    base_bps: 2.0
+    vol_coeff_bps: 40.0
+    vol_window: 24
+    vol_clip: 0.05

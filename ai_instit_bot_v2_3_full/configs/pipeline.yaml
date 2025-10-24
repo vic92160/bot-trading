@@ -1,0 +1,122 @@
+# configs/pipeline.yaml (v2.4.7)
+exchange: binance
+timeframe: 1h
+since: "2020-01-01T00:00:00Z"
+
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+  - SOL/USDT
+  - BNB/USDT
+  - XRP/USDT
+  - DOGE/USDT
+  - AVAX/USDT
+  - LINK/USDT
+  - MATIC/USDT
+  - TRX/USDT
+  - ADA/USDT
+  - TON/USDT
+  - DOT/USDT
+  - LTC/USDT
+  - BCH/USDT
+  - ATOM/USDT
+  - NEAR/USDT
+  - ARB/USDT
+  - OP/USDT
+  - INJ/USDT
+
+paths:
+  data: data
+  features: features
+  backtests: backtests
+  models: models
+
+download:
+  limit: 50000
+  delay: 0.2
+  use_cache: true
+  merge_existing: true
+  retry: 3
+  workers: 4
+
+data:
+  since: "2020-01-01T00:00:00Z"
+  lookback_years_by_tf:
+    "1h": 5
+  val_years: 0.5
+  buffer_days: 7
+
+features:
+  outdir: features
+  target: ret_12
+  rolling_windows: [6, 12, 24, 168]
+  normalize: true
+  fill_method: ffill
+  include:
+    - ret_1
+    - ret_6
+    - ret_12
+    - ret_24
+    - ret_168
+    - vol_6
+    - vol_24
+    - vol_168
+    - ma_12
+    - ma_48
+    - ma_168
+    - rsi_14
+    - mom_12
+    - zscore_vol
+    - cross_rank_mom
+
+training:
+  device: gpu
+  time_decay_halflife_days: 180
+  num_boost_round: 1200
+  learning_rate: 0.05
+  num_leaves: 127
+  feature_fraction: 0.9
+  bagging_fraction: 0.8
+  bagging_freq: 5
+  verbose: -1
+
+validation:
+  windows: 64
+  min_bars_per_window: 2000
+  walk_forward_ratio: 0.8
+
+trading:
+  fee_bps: 3
+  min_signal: 0.06
+  exit_ratio: 0.65
+  cooldown_bars: 3
+  top_k: 6
+  clip_ret: 0.05
+  bars_per_year: 8760
+
+  max_exposure_per_symbol: 0.15
+  max_gross_exposure: 1.0
+
+  slippage:
+    base_bps: 2.0
+    vol_coeff_bps: 40.0
+    vol_window: 24
+    vol_clip: 0.05
+
+reports:
+  enabled: true
+  max_files: 10
+  include:
+    - dataset_summary.json
+    - feature_importance.csv
+    - corr_matrix.png
+    - rolling_volatility_BTC_USDT.png
+    - symbol_coverage.csv
+    - data_quality.json
+    - metrics_summary.json
+
+robustness:
+  seed: 42
+  ignore_exceptions: true
+  parallel_io: true
+  safe_write: true

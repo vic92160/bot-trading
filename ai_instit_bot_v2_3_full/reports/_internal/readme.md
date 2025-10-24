@@ -1,0 +1,1 @@
+# Rapports internes (V2)\nCes fichiers sont destinés au debug interne.\n

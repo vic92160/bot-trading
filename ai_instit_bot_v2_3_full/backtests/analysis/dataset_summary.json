@@ -1,0 +1,31 @@
+{
+  "rows": 1318722,
+  "features": 24,
+  "symbols": [
+    "ADA/USDT",
+    "ARB/USDT",
+    "ATOM/USDT",
+    "AVAX/USDT",
+    "BCH/USDT",
+    "BNB/USDT",
+    "BTC/USDT",
+    "DOGE/USDT",
+    "DOT/USDT",
+    "ETH/USDT",
+    "INJ/USDT",
+    "LINK/USDT",
+    "LTC/USDT",
+    "MATIC/USDT",
+    "NEAR/USDT",
+    "OP/USDT",
+    "SOL/USDT",
+    "TON/USDT",
+    "TRX/USDT",
+    "XRP/USDT"
+  ],
+  "timeframe": "1h",
+  "timestamp_start": 1356998400,
+  "timestamp_end": 1761911946,
+  "date_start_utc": "2013-01-01T00:00:00+00:00",
+  "date_end_utc": "2025-10-31T11:59:06+00:00"
+}

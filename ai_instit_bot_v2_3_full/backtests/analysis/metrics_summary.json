@@ -1,0 +1,9 @@
+{
+  "pnl": -0.6100093461278452,
+  "trades": 7,
+  "sharpe_like": -0.07387311631341455,
+  "bars": 1318722,
+  "windows": 64,
+  "model_type": "ensemble_v2",
+  "risk_status": "WARN"
+}

@@ -1,0 +1,24 @@
+{
+  "features": [
+    "timestamp",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "ret_1",
+    "vol_12",
+    "ret_48",
+    "vol_48",
+    "ret_168",
+    "vol_168",
+    "ma_12",
+    "ma_48",
+    "ma_168",
+    "mom_12",
+    "rsi_14",
+    "zscore_vol",
+    "vol_12_fwd",
+    "cross_rank_mom"
+  ]
+}
